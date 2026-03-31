@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AC Hotel Kiosk — Seoul Gangnam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f4f3f1;--bg2:#ebebea;--bg3:#e2e1de;
+  --gold:#8a6d3e;--gold2:#6b5230;--gold3:rgba(138,109,62,0.1);
+  --txt:#2a2824;--txt2:#6b6763;--txt3:#9e9b97;
+  --border:rgba(0,0,0,0.09);--border-gold:rgba(138,109,62,0.22);
+}
+body{background:var(--bg);font-family:'DM Sans',sans-serif;font-weight:300;color:var(--txt);min-height:100vh}
+
+/* ── HEADER ── */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10}
+.hdr-brand{display:flex;align-items:center;gap:10px}
+.hdr-ac{width:30px;height:30px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--gold);flex-shrink:0}
+.hdr-name{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;line-height:1.3}
+.hdr-sub{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--txt3);margin-top:1px}
+.lang-row{display:flex;gap:3px}
+.lang-btn{padding:4px 9px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--border);color:var(--txt3);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.lang-btn.on{border-color:var(--gold);color:var(--gold)}
+
+/* ── HOME ── */
+.home{display:flex;flex-direction:column}
+.welcome{text-align:center;padding:20px 20px 14px;border-bottom:1px solid var(--border)}
+.welcome-t{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--gold2);margin-bottom:3px}
+.welcome-s{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--txt3)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);flex:1}
+.tile{background:var(--bg);padding:20px 18px;cursor:pointer;transition:background .18s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:7px}
+.tile:hover{background:var(--bg2)}
+.tile:hover .tile-arr{opacity:1;transform:translateX(0)}
+.tile-ico{width:32px;height:32px;border:1px solid var(--border-gold);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold)}
+.tile-lbl{font-size:12px;font-weight:500;letter-spacing:.04em}
+.tile-dsc{font-size:10px;color:var(--txt2);line-height:1.5}
+.tile-arr{position:absolute;bottom:14px;right:16px;font-size:12px;color:var(--gold);opacity:0;transform:translateX(-5px);transition:all .18s}
+
+/* ── DETAIL ── */
+.detail{display:none;flex-direction:column}
+.detail.on{display:flex}
+.det-hdr{display:flex;align-items:center;gap:10px;padding:11px 18px;border-bottom:1px solid var(--border);flex-shrink:0}
+.back-btn{background:none;border:1px solid var(--border);color:var(--txt3);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s}
+.back-btn:hover{border-color:var(--gold);color:var(--gold)}
+.det-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--gold2)}
+.tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 15px;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;background:none;border:none;color:var(--txt3);cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;position:relative;transition:color .18s}
+.tab.on{color:var(--gold)}
+.tab.on::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--gold)}
+.body{flex:1;overflow-y:auto;padding:18px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.panel{display:none}
+.panel.on{display:block}
+
+/* ── CONTENT ELEMENTS ── */
+.sec{margin-bottom:16px}
+.sec-ttl{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid var(--border-gold)}
+.note{font-size:11px;color:var(--txt2);line-height:1.65;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:11.5px;gap:8px}
+.row:last-child{border:none}
+.rl{color:var(--txt2);flex:1}
+.rv{color:var(--txt);text-align:right;flex:1.1}
+.rv.hi{color:var(--gold)}
+.card{background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold);padding:11px 13px;margin-bottom:9px}
+.card-t{font-size:11.5px;font-weight:500;color:var(--gold2);margin-bottom:4px}
+.card-b{font-size:11px;color:var(--txt2);line-height:1.65}
+.card-b b{color:var(--txt);font-weight:500}
+.card-b a{color:var(--gold);text-decoration:none}
+.tag{display:inline-block;padding:2px 7px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--gold3);color:var(--gold);margin-bottom:5px;margin-right:3px}
+.cta{margin-top:12px;padding:10px 13px;background:rgba(138,109,62,.07);border:1px solid var(--border-gold);font-size:11px;color:var(--txt2);text-align:center;line-height:1.7}
+.cta b{color:var(--gold);font-weight:500}
+.cta a{color:var(--gold);text-decoration:none}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}
+.rc{background:var(--bg2);border:1px solid var(--border);padding:11px}
+.rn{font-size:11px;font-weight:500;color:var(--gold2);margin-bottom:3px}
+.rd{font-size:10px;color:var(--txt2);line-height:1.5}
+.ul{list-style:none}
+.ul li{font-size:11px;color:var(--txt2);padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.6}
+.ul li:last-child{border:none}
+.ul li::before{content:'·';color:var(--gold);margin-right:6px}
+.ul li b{color:var(--txt);font-weight:500}
+.mem-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+.mem-card{background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--gold);padding:13px}
+.mem-name{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.08em;color:var(--gold2);margin-bottom:3px}
+.mem-price{font-size:11px;color:var(--gold);margin-bottom:8px;letter-spacing:.05em}
+.mem-item{font-size:10.5px;color:var(--txt2);padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.55}
+.mem-item:last-child{border:none}
+.mem-item b{color:var(--txt);font-weight:500}
+
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.home,.detail{animation:fin .25s ease}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-ac">AC</div>
+    <div>
+      <div class="hdr-name">AC Hotels by Marriott</div>
+      <div class="hdr-sub">Seoul Gangnam · Concierge</div>
+    </div>
+  </div>
+  <div class="lang-row">
+    <button class="lang-btn on" onclick="setLang('ko')">한국어</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+  </div>
+</div>
+
+<div id="kHome" class="home">
+  <div class="welcome">
+    <div class="welcome-t" id="wT"></div>
+    <div class="welcome-s" id="wS"></div>
+  </div>
+  <div class="grid" id="kGrid"></div>
+</div>
+
+<div id="kDetail" class="detail">
+  <div class="det-hdr">
+    <button class="back-btn" onclick="goHome()">← <span id="kBL"></span></button>
+    <div class="det-title" id="kDT"></div>
+  </div>
+  <div class="tabs" id="kTabs"></div>
+  <div class="body" id="kBody"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   DATA — sourced from sodowehotels.com (March 2026)
+══════════════════════════════════════════════════════ */
+const D = {
+/* ────────────────── 한국어 ────────────────── */
+ko:{
+ wt:'안녕하세요, 반갑습니다',
+ ws:'원하시는 서비스를 선택해 주세요',
+ bl:'돌아가기',
+ menu:[
+  {i:'🍽',l:'다이닝 & 베버리지',d:'AC 키친 · IRD · KLOUD · 라운지',k:'dining'},
+  {i:'🛏',l:'객실 안내',d:'룸 타입 및 스위트룸 상세',k:'rooms'},
+  {i:'🏋',l:'호텔 시설',d:'피트니스 · 사우나 · 시설 안내',k:'facility'},
+  {i:'💎',l:'멤버십',d:'SODOWE PRESTIGE · 피트니스&사우나 · PLUS',k:'membership'},
+  {i:'🎉',l:'이벤트 & 웨딩',d:'웨딩 · 돌잔치 · 가족·기업 행사',k:'events'},
+  {i:'📍',l:'관광 & 교통',d:'강남 명소 · 교통 안내',k:'tour'},
+  {i:'🛎',l:'컴플레인 & 요청',d:'서비스 요청 · 연락처 전체',k:'request'},
+ ],
+ s:{
+  dining:{title:'다이닝 & 베버리지',tabs:['AC 키친','IRD (룸서비스)','KLOUD 루프톱 바','라운지'],panels:[
+`<div class="sec"><div class="sec-ttl">AC 키친 — 올데이 뷔페 레스토랑 · 2F</div>
+<p class="note">도심 속 모던 유러피언 감성의 올데이 뷔페. 유기농 식재료를 활용해 유럽 각지의 수준 높고 다채로운 요리를 선사합니다.</p>
+<div class="row"><span class="rl">조식 뷔페 (매일)</span><span class="rv">06:30 – 10:00</span></div>
+<div class="row"><span class="rl">평일 런치 뷔페 (월~금, 공휴일 제외)</span><span class="rv">11:30 – 14:00</span></div>
+<div class="row"><span class="rl">주말·공휴일 런치 뷔페</span><span class="rv">12:00 – 14:30</span></div>
+<div class="row"><span class="rl">디너 뷔페 (매일)</span><span class="rv">18:00 – 21:00</span></div>
+<div class="row"><span class="rl">브레이크타임 (평일)</span><span class="rv">10:00–11:30, 14:00–18:00</span></div>
+<div class="row"><span class="rl">브레이크타임 (주말·공휴일)</span><span class="rv">10:00–12:00, 14:30–18:00</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">상시 할인 혜택 (런치 & 디너 뷔페)</div>
+<ul class="ul">
+<li>국가유공자·군인·경찰·소방공무원 — 본인 <b>50% 할인</b> + 동행자 <b>15% 할인</b> (최대 10인)<br><span style="padding-left:12px;font-size:10px;">ㄴ 주중 런치 3인 이상 / 주말·공휴일 런치·디너 4인 이상 방문 시 적용</span></li>
+<li>당월 생일자 — 본인 <b>50% 할인</b> + 동행자 <b>10% 할인</b><br><span style="padding-left:12px;font-size:10px;">ㄴ 주중 런치 3인 이상 / 주말·공휴일 4인 이상</span></li>
+<li>투숙객 — 본인 <b>50% 할인</b> + 동행자 <b>15% 할인</b></li>
+<li>72개월(6세) 이하 어린이 — <b>무료</b> (기존 48개월에서 확대)</li>
+</ul></div>
+<div class="cta">예약·문의 <b>02.2050.6034</b> &nbsp;·&nbsp; <a href="https://booking.naver.com/booking/6/bizes/672478?area=plt">네이버 예약 →</a></div>`,
+
+`<div class="sec"><div class="sec-ttl">IRD (In-Room Dining) — 룸서비스</div>
+<p class="note">객실에서 편안하게 식사를 즐기실 수 있는 인룸 다이닝 서비스입니다. 전화 한 통으로 다양한 메뉴를 객실까지 배달해 드립니다.</p>
+<div class="row"><span class="rl">운영시간</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">주문 방법</span><span class="rv hi">내선 전화 → 프런트 연결</span></div>
+<div class="row"><span class="rl">메뉴 구성</span><span class="rv">조식·브런치·런치·디너·스낵</span></div>
+<div class="row"><span class="rl">딜리버리 시간</span><span class="rv">주문 후 약 30분 내외</span></div>
+</div>
+<div class="card"><div class="card-t">이용 안내</div><div class="card-b">메뉴판은 객실 내 비치되어 있습니다. 특별 식이 요구사항(알레르기, 채식 등)은 주문 시 말씀해 주세요. 서비스 요금이 별도 부과됩니다.</div></div>
+<div class="cta">IRD 주문·문의 <b>02.2050.6000</b> (프런트 연결)</div>`,
+
+`<div class="sec"><div class="sec-ttl">KLOUD 루프톱 바 · 21F</div>
+<p class="note">강남 도심의 화려한 시티뷰와 함께 싱글몰트 위스키·와인·칵테일 및 디너를 즐길 수 있는 루프톱 바. 야외 테라스 내 스몰 웨딩·이브닝 파티 등 행사도 가능합니다.</p>
+<div class="row"><span class="rl">운영시간</span><span class="rv">18:00 – 01:00</span></div>
+<div class="row"><span class="rl">라스트 오더</span><span class="rv hi">23:30</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">상시 할인</div>
+<div class="card"><div class="card-b">Marriott Bonvoy 회원 · 기업 할인 · 투숙 고객 <b>10% 할인</b></div></div>
+</div>
+<div class="cta">예약·문의 <b>02.2050.6035</b> &nbsp;·&nbsp; <a href="https://booking.naver.com/booking/6/bizes/668386?area=plt">네이버 예약 →</a></div>`,
+
+`<div class="sec"><div class="sec-ttl">AC 라운지 · 1F</div>
+<p class="note">비즈니스 고객을 비롯한 모든 투숙객을 위한 라운지. 커피와 쿠키가 상시 제공됩니다.</p>
+<div class="row"><span class="rl">운영시간</span><span class="rv">07:00 – 22:00</span></div>
+<div class="row"><span class="rl">이용 대상</span><span class="rv">투숙 고객 전용</span></div>
+<div class="row"><span class="rl">제공 품목</span><span class="rv hi">커피 · 쿠키 무료 제공</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">프리미어 라운지 · 1F</div>
+<p class="note">국내외 유명 작가들의 아트-월과 함께 품격 있는 예술·문화 콘텐츠를 제공하는 유료 라운지. 해피아워 혜택 포함.</p>
+<div class="row"><span class="rl">운영시간</span><span class="rv">07:00 – 22:00</span></div>
+<div class="row"><span class="rl">이용 구분</span><span class="rv hi">유료 (코너 스위트 이상 투숙 시 포함)</span></div>
+</div>`
+  ]},
+  rooms:{title:'객실 안내',tabs:['게스트룸','스위트룸','룸 사양표'],panels:[
+`<div class="sec"><div class="sec-ttl">슈페리어 룸 · 22㎡ · 90실</div>
+<div class="card"><div class="card-b">직관적인 세련미가 돋보이는 유로피언 스타일. 현대적인 모던 럭셔리를 경험할 수 있는 아늑한 휴식 공간.<br>• 1 Queen bed (76실) &nbsp;|&nbsp; 2 Single beds (12실) &nbsp;|&nbsp; 장애인실 (2실)</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">디럭스 룸 · 92실</div>
+<div class="card"><div class="card-b">탁 트인 도심 전망과 N 타워 뷰 조망. 침실·욕실·파우더룸 완전 분리. 파우더룸 내 LED 조명 및 확대경 구비.<br>• 1 Queen bed (일반) &nbsp;|&nbsp; 2 Single beds 헐리우드 룸 (34실)</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">프리미어 룸 · 57실</div>
+<div class="card"><div class="card-b">고층에 위치한 N 타워 뷰 + 강남 시티 뷰. 통유리창 자연채광, 카우치 소파, 스마트 TV 크롬캐스터 등 최신 시설.<br>• 1 Queen bed</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">프리미어 룸 (마사지체어)</div>
+<div class="card"><div class="card-b">도심 시티뷰가 한눈에 들어오는 프리미어 룸에 <b>세라잼 마사지체어</b> 추가 구비. 일상의 피로를 해소하는 힐링 특화 객실.</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">프리미어 풀 룸 · 34㎡ · 4실 <span class="tag">시그니처</span></div>
+<div class="card"><div class="card-b">야외 테라스 내 <b>사계절 이용 프라이빗 풀</b> 보유. 파티·엔터테인먼트 가능한 테이블·소파 구비. 1 Queen bed.</div></div>
+</div>
+<div class="cta">예약 <b>02.2050.6000</b> &nbsp;·&nbsp; <a href="https://www.marriott.co.kr/hotels/travel/selag-ac-hotel-seoul-gangnam/">온라인 예약 →</a></div>`,
+
+`<div class="sec"><div class="sec-ttl">코너 스위트 · 44㎡ · 2실</div>
+<div class="card"><div class="card-b">유로피언 감성의 세련된 인테리어. 침실·거실·욕실 완전 분리. <b>프리미어 라운지 혜택</b> + 다이닝 혜택 포함. 1 King bed.</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">프리미어 스위트 · 2실</div>
+<div class="card"><div class="card-b">침실 + 리빙룸 + 다이닝 공간. <b>커피 머신 · 와인셀러</b> 완비. 섬세한 서비스와 다양한 혜택 포함. 1 King bed.</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">프리미어 풀 스위트 · 68㎡ · 단 1실 <span class="tag">최고급</span></div>
+<div class="card"><div class="card-b">AC 호텔 강남 단 하나의 최고급 스위트. 침실 + 리빙룸 + 다이닝 + 욕실 + 파우더룸 완비.<br><b>사계절 야외 테라스 프라이빗 풀</b> + 스타일러(의류관리기) 구비.<br>프라이빗 파티·엔터테인먼트 최적화. 1 King bed.</div></div>
+</div>
+<div class="cta">예약 <b>02.2050.6000</b> &nbsp;·&nbsp; <a href="https://www.marriott.co.kr/hotels/travel/selag-ac-hotel-seoul-gangnam/">온라인 예약 →</a></div>`,
+
+`<div class="sec"><div class="sec-ttl">룸 타입 사양 (총 282실)</div>
+<div class="row"><span class="rl">슈페리어 룸 (Queen)</span><span class="rv">22㎡ · 76실</span></div>
+<div class="row"><span class="rl">슈페리어 룸 (싱글 2)</span><span class="rv">22㎡ · 12실</span></div>
+<div class="row"><span class="rl">슈페리어 룸 (장애인)</span><span class="rv">22㎡ · 2실</span></div>
+<div class="row"><span class="rl">디럭스 룸 (Queen)</span><span class="rv">92실</span></div>
+<div class="row"><span class="rl">헐리우드 룸 (싱글 2)</span><span class="rv">34실</span></div>
+<div class="row"><span class="rl">프리미어 룸 (Queen)</span><span class="rv">57실</span></div>
+<div class="row"><span class="rl">프리미어 풀 룸 (Queen)</span><span class="rv">34㎡ · 4실</span></div>
+<div class="row"><span class="rl">코너 스위트 (King)</span><span class="rv">44㎡ · 2실</span></div>
+<div class="row"><span class="rl">프리미어 스위트 (King)</span><span class="rv">2실</span></div>
+<div class="row"><span class="rl">프리미어 풀 스위트 (King)</span><span class="rv hi">68㎡ · 1실</span></div>
+<div class="row"><span class="rl" style="font-weight:500">합 계</span><span class="rv hi" style="font-weight:500">282실</span></div>
+</div>
+<div class="cta">예약 · 문의 <b>02.2050.6000</b></div>`
+  ]},
+  facility:{title:'호텔 시설',tabs:['피트니스 & 사우나','기타 시설'],panels:[
+`<div class="sec"><div class="sec-ttl">AC 피트니스 · B1</div>
+<p class="note">최신 설비와 시스템 기반의 프리미엄 피트니스 센터. 세계적인 수준의 라이프스타일을 고려한 도심 속 문화 공간.</p>
+<div class="row"><span class="rl">운영시간</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">멤버십</span><span class="rv hi">6·12개월 프로그램 (멤버십 탭 참고)</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">AC 사우나 · B1</div>
+<p class="note">스트레스·피로를 해소하며 내일을 위한 활력을 채울 수 있는 몸과 마음의 안식처.</p>
+<div class="row"><span class="rl">운영시간</span><span class="rv">06:00 – 23:00</span></div>
+<div class="row"><span class="rl">정기 휴관</span><span class="rv hi">매월 첫째 주 월요일</span></div>
+<div class="row"><span class="rl">멤버십 문의</span><span class="rv hi">02.2050.6000</span></div>
+</div>`,
+
+`<div class="sec"><div class="sec-ttl">셀프 러기지 락커 · 1F</div>
+<div class="row"><span class="rl">운영시간</span><span class="rv hi">24시간</span></div>
+<div class="row"><span class="rl">이용 대상</span><span class="rv">투숙 고객 전용</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">이벤트 & 미팅룸 · 2F</div>
+<div class="card"><div class="card-b">모던하고 세련된 인테리어와 최첨단 AV 시설을 모두 갖춘 미팅룸. 국제 행사, 기업 미팅, 세미나, 컨퍼런스, 소규모 미팅, 가족 행사 등 다양한 이벤트에 최적화된 공간.</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">호텔 기본 정보</div>
+<div class="row"><span class="rl">주소</span><span class="rv">서울시 테헤란로 25길 10</span></div>
+<div class="row"><span class="rl">대표 전화</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">예약 이메일</span><span class="rv">rsvn@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">WiFi 네트워크</span><span class="rv hi">AC_HOTEL_GUEST</span></div>
+<div class="row"><span class="rl">WiFi 비밀번호</span><span class="rv hi">acseoul2024</span></div>
+</div>`
+  ]},
+  membership:{title:'멤버십',tabs:['SODOWE PRESTIGE','피트니스 & 사우나','SODOWE PLUS'],panels:[
+`<div class="sec"><div class="sec-ttl">SODOWE PRESTIGE — 650,000원 (VAT 별도)</div></div>
+<div class="mem-grid">
+<div class="mem-card">
+<div class="mem-name">SODOWE PRESTIGE</div>
+<div class="mem-price">₩650,000 (VAT 별도)</div>
+<div class="mem-item"><b>디럭스 룸 1박 + 2인 조식</b> 이용권 1매</div>
+<div class="mem-item"><b>식음업장 5만원 이용권</b> 3매</div>
+<div class="mem-item"><b>AC 피트니스 및 사우나</b> 이용권 5매</div>
+<div class="mem-item"><b>루프톱 바 KLOUD</b> — 와인 2잔 또는 시그니처 칵테일 2잔 이용권 1매</div>
+</div>
+</div>
+<div class="cta">멤버십 가입·문의 <b>02.2050.6000</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">피트니스 & 사우나 멤버십</div></div>
+<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">FITNESS AND SAUNA</div>
+<div class="mem-price">6개월 ₩2,400,000 &nbsp;|&nbsp; 1년 ₩4,400,000 (VAT 별도)</div>
+<div class="mem-item">락커 키 — 1개월 <b>3만원</b> / 6개월 <b>18만원</b> / 12개월 <b>33만원</b> (VAT 별도)</div>
+<div class="mem-item">피트니스 멤버 <b>월 주차</b> — 75,000원 (VAT 포함) · 1일 1회 최대 3시간 / 초과 시 10분당 1,000원</div>
+<div class="mem-item">피트니스 멤버 <b>일 주차</b> — 5,000원 (VAT 포함) · 1일 1회 최대 3시간 / 초과 시 10분당 1,000원</div>
+</div>
+<div class="sec"><div class="sec-ttl">시설 운영시간</div>
+<div class="row"><span class="rl">AC 피트니스 · B1</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">AC 사우나 · B1</span><span class="rv">06:00 – 23:00</span></div>
+<div class="row"><span class="rl">사우나 정기 휴관</span><span class="rv hi">매월 첫째 주 월요일</span></div>
+</div>
+<div class="cta">멤버십 가입·문의 <b>02.2050.6000</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">SODOWE PLUS — 무료 (FREE)</div></div>
+<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">SODOWE PLUS</div>
+<div class="mem-price">무료 가입</div>
+<div class="mem-item">올-데이 다이닝 AC 키친 런치·디너 <b>10% 할인</b> (최대 10인)<br><span style="font-size:10px;color:#6a6865">* IRD·연회 행사 할인 불가 / 타 프로모션·이벤트 중복 불가 / 5월5일, 12월 24·25·31일 혜택 적용 불가</span></div>
+<div class="mem-item">객실 가격 <b>5% 할인</b> (객실예약과 유선 예약 시에 한해 혜택 제공)</div>
+</div>
+<div class="cta">멤버십 가입·문의 <b>02.2050.6000</b></div>`
+  ]},
+  events:{title:'이벤트 & 웨딩',tabs:['웨딩','돌잔치','가족·기업 행사'],panels:[
+`<div class="sec"><div class="sec-ttl">AC 이벤트 & 웨딩 · 2F / KLOUD 21F</div>
+<p class="note">모던하면서도 세련된 인테리어와 최첨단 AV 등 미팅을 위한 편의시설을 모두 갖춘 미팅룸에서 국제 행사, 기업 미팅, 세미나, 컨퍼런스 등 다양한 이벤트가 가능합니다.</p>
+<div class="card"><div class="card-t">비스포크 웨딩 (2F)</div><div class="card-b">개인 취향이 존중된 다양한 컬러·디자인 연출, 시그니처 메뉴와 고객 맞춤 서비스로 단 하나뿐인 '비스포크' 웨딩을 구현합니다.</div></div>
+<div class="card"><div class="card-t">KLOUD 루프톱 스몰 웨딩 (21F)</div><div class="card-b">21층 야외 테라스에서 현대적이고 스타일리시한 스몰 웨딩 및 이브닝 파티. 화려한 강남 도심 뷰와 함께.</div></div>
+</div>
+<div class="cta">가족연·웨딩 문의 <b>02.2050.6073</b><br>sm4@acseoulgangnam.com</div>`,
+
+`<div class="sec"><div class="sec-ttl">1st Birthday Party · 돌잔치</div>
+<p class="note">사랑하는 아이의 첫 번째 생일을 AC 호텔 바이 메리어트 서울 강남에서 특별하게 기념하세요. 고급스러운 연회장과 맞춤형 패키지로 잊지 못할 소중한 순간을 만들어 드립니다.</p>
+<div class="card"><div class="card-t">맞춤형 돌잔치 패키지</div><div class="card-b">연회장 세팅, 케이터링, 기념 촬영 공간 등 세심한 패키지 구성. 지금 예약하고 특별한 혜택도 확인하세요.</div></div>
+</div>
+<div class="cta">돌잔치 문의 <b>02.2050.6073</b><br>sm4@acseoulgangnam.com</div>`,
+
+`<div class="sec"><div class="sec-ttl">Family Events · 가족 행사</div>
+<p class="note">사랑하는 부모님의 생신연 등 가족과 함께 만들어갈 특별한 날. 시작부터 마지막 순간까지 AC 호텔만의 노하우로 완벽하게 준비해드립니다.</p>
+<div class="card"><div class="card-t">가족 행사 (생신연·회갑·칠순 등)</div><div class="card-b">문의 <b>02.2050.6073</b> / sm4@acseoulgangnam.com</div></div>
+<div class="card"><div class="card-t">기업 연회·컨퍼런스</div><div class="card-b">최첨단 AV 시설 완비. 국제 행사, 세미나, 컨퍼런스, 기업 미팅 등.<br>문의 <b>02.2050.6068</b> / sm6@acseoulgangnam.com</div></div>
+</div>`
+  ]},
+  tour:{title:'관광 & 교통',tabs:['주변 명소','교통 안내'],panels:[
+`<div class="sec"><div class="sec-ttl">주변 관광 명소</div>
+<div class="card"><div class="tag">도보 5분</div><div class="card-t">강남역 상권</div><div class="card-b">백화점, 쇼핑몰, 식당가가 밀집한 강남의 핵심 상권.</div></div>
+<div class="card"><div class="tag">도보 15분</div><div class="card-t">SMTOWN MUSEUM</div><div class="card-b">한류 K-POP 문화 체험 인기 명소. 운영: 11:00 – 20:00</div></div>
+<div class="card"><div class="tag">택시 10분</div><div class="card-t">코엑스몰 & 별마당 도서관</div><div class="card-b">대형 지하 쇼핑몰과 아름다운 별마당 도서관이 함께하는 복합 문화공간.</div></div>
+<div class="card"><div class="tag">택시 10분</div><div class="card-t">봉은사</div><div class="card-b">강남 한복판의 천년 고찰. 도심 속 고요한 힐링 명소.</div></div>
+<div class="card"><div class="tag">택시 15분</div><div class="card-t">압구정 로데오</div><div class="card-b">트렌디한 패션·다이닝 거리. 서울의 핫플레이스.</div></div>
+</div>`,
+
+`<div class="sec"><div class="sec-ttl">교통 안내</div>
+<div class="row"><span class="rl">호텔 주소</span><span class="rv">서울시 테헤란로 25길 10</span></div>
+<div class="row"><span class="rl">지하철</span><span class="rv">강남역 2호선 (도보 5분)</span></div>
+<div class="row"><span class="rl">인천공항 리무진</span><span class="rv hi">6001번 버스</span></div>
+<div class="row"><span class="rl">택시 앱</span><span class="rv">카카오택시 / UT</span></div>
+</div>
+<div class="cta">교통·투어 도움은 <b>02.2050.6000</b></div>`
+  ]},
+  request:{title:'컴플레인 & 요청',tabs:['서비스 요청','연락처 전체'],panels:[
+`<div class="sec"><div class="sec-ttl">객실 서비스 요청</div>
+<div class="row"><span class="rl">수건 추가</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">어메니티 추가</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">베개·침구 교체</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">객실 청소 요청</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">운영시간</span><span class="rv">24시간</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">불편사항 접수</div>
+<div class="card"><div class="card-t">즉각 처리 가능한 요청</div><div class="card-b">온도 조절, 기기 오작동, 소음 문제 등은 <b>02.2050.6000</b>으로 연락 주시면 즉시 처리해드립니다.</div></div>
+<div class="card"><div class="card-t">Marriott Bonvoy 관련 문의</div><div class="card-b">포인트 적립 및 멤버십 혜택 관련 문의는 프런트 데스크에서 안내해드립니다.</div></div>
+</div>`,
+
+`<div class="sec"><div class="sec-ttl">주요 연락처 전체</div>
+<div class="row"><span class="rl">프런트 데스크</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">예약 이메일</span><span class="rv">rsvn@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">AC 키친 예약</span><span class="rv hi">02.2050.6034</span></div>
+<div class="row"><span class="rl">KLOUD 루프톱 바</span><span class="rv hi">02.2050.6035</span></div>
+<div class="row"><span class="rl">가족연·웨딩·돌잔치</span><span class="rv hi">02.2050.6073</span></div>
+<div class="row"><span class="rl">가족연·웨딩 이메일</span><span class="rv">sm4@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">기업 연회</span><span class="rv hi">02.2050.6068</span></div>
+<div class="row"><span class="rl">기업 연회 이메일</span><span class="rv">sm6@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">멤버십 문의</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">IT 문의</span><span class="rv">it@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">주소</span><span class="rv">서울시 테헤란로 25길 10</span></div>
+<div class="row"><span class="rl">WiFi</span><span class="rv hi">AC_HOTEL_GUEST / acseoul2024</span></div>
+</div>`
+  ]}
+ }
+},
+
+/* ────────────────── ENGLISH ────────────────── */
+en:{
+ wt:'Welcome, dear guest',ws:'Please select a service',bl:'Back',
+ menu:[
+  {i:'🍽',l:'Dining & Drinks',d:'AC Kitchen · KLOUD Rooftop Bar · Lounges',k:'dining'},
+  {i:'🛏',l:'Room Guide',d:'Room types, suites & specs',k:'rooms'},
+  {i:'🏋',l:'Hotel Facilities',d:'Fitness · Sauna · Other services',k:'facility'},
+  {i:'💎',l:'Membership',d:'SODOWE PRESTIGE · Fitness&Sauna · PLUS',k:'membership'},
+  {i:'🎉',l:'Events & Wedding',d:'Wedding · 1st Birthday · Family & Corporate',k:'events'},
+  {i:'📍',l:'Attractions & Transport',d:'Gangnam sights & getting around',k:'tour'},
+  {i:'🛎',l:'Requests & Complaints',d:'Service requests · All contacts',k:'request'},
+ ],
+ s:{
+  dining:{title:'Dining & Beverage',tabs:['AC Kitchen','IRD (In-Room Dining)','KLOUD Rooftop Bar','Lounges'],panels:[
+`<div class="sec"><div class="sec-ttl">AC Kitchen — All-Day Buffet · 2F</div>
+<p class="note">Modern European-inspired all-day buffet using organic ingredients. A diverse, refined selection of European cuisine in the heart of Gangnam.</p>
+<div class="row"><span class="rl">Breakfast (daily)</span><span class="rv">06:30 – 10:00</span></div>
+<div class="row"><span class="rl">Weekday lunch (Mon–Fri, excl. holidays)</span><span class="rv">11:30 – 14:00</span></div>
+<div class="row"><span class="rl">Weekend & holiday lunch</span><span class="rv">12:00 – 14:30</span></div>
+<div class="row"><span class="rl">Dinner buffet (daily)</span><span class="rv">18:00 – 21:00</span></div>
+<div class="row"><span class="rl">Break (weekday)</span><span class="rv">10:00–11:30, 14:00–18:00</span></div>
+<div class="row"><span class="rl">Break (weekend/holiday)</span><span class="rv">10:00–12:00, 14:30–18:00</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">Ongoing Discounts (Lunch & Dinner Buffet)</div>
+<ul class="ul">
+<li>Veterans · Military · Police · Firefighters — <b>50% off</b> + companions <b>15% off</b> (up to 10 guests)<br><span style="padding-left:12px;font-size:10px;">Weekday lunch: 3+ guests / Weekend & holiday: 4+ guests</span></li>
+<li>Birthday guests (same calendar month) — <b>50% off</b> + companions <b>10% off</b><br><span style="padding-left:12px;font-size:10px;">Weekday lunch: 3+ / Weekend & holiday: 4+</span></li>
+<li>Hotel guests — <b>50% off</b> + companions <b>15% off</b></li>
+<li>Children 72 months (6 yrs) and under — <b>Free</b> (expanded from 48 months)</li>
+</ul></div>
+<div class="cta">Reservations <b>02.2050.6034</b> &nbsp;·&nbsp; <a href="https://booking.naver.com/booking/6/bizes/672478?area=plt">Naver Booking →</a></div>`,
+
+`<div class="sec"><div class="sec-ttl">IRD — In-Room Dining</div>
+<p class="note">Enjoy a selection of dishes delivered directly to your room. Simply call the front desk and your meal will be with you shortly.</p>
+<div class="row"><span class="rl">Hours</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">How to order</span><span class="rv hi">Dial front desk (in-room phone)</span></div>
+<div class="row"><span class="rl">Menu</span><span class="rv">Breakfast · Brunch · Lunch · Dinner · Snacks</span></div>
+<div class="row"><span class="rl">Delivery</span><span class="rv">Approx. 30 minutes</span></div>
+</div>
+<div class="card"><div class="card-t">Service Notes</div><div class="card-b">A printed menu is available in your room. Please inform us of any dietary requirements (allergies, vegetarian, etc.) when ordering. A service charge applies.</div></div>
+<div class="cta">IRD Orders <b>02.2050.6000</b> (Front Desk)</div>`,
+
+`<div class="sec"><div class="sec-ttl">KLOUD Rooftop Bar · 21F</div>
+<p class="note">Breathtaking Gangnam city views paired with single malt whisky, wine, cocktails, and dinner. Outdoor terrace events, small weddings, and evening parties also available.</p>
+<div class="row"><span class="rl">Hours</span><span class="rv">18:00 – 01:00</span></div>
+<div class="row"><span class="rl">Last order</span><span class="rv hi">23:30</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">Ongoing Discount</div>
+<div class="card"><div class="card-b">Marriott Bonvoy members · Corporate · Hotel guests — <b>10% off</b></div></div>
+</div>
+<div class="cta">Reservations <b>02.2050.6035</b> &nbsp;·&nbsp; <a href="https://booking.naver.com/booking/6/bizes/668386?area=plt">Naver Booking →</a></div>`,
+
+`<div class="sec"><div class="sec-ttl">AC Lounge · 1F</div>
+<p class="note">Comfortable lounge for all hotel guests with complimentary coffee and cookies.</p>
+<div class="row"><span class="rl">Hours</span><span class="rv">07:00 – 22:00</span></div>
+<div class="row"><span class="rl">Complimentary</span><span class="rv hi">Coffee & cookies</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">Premier Lounge · 1F</div>
+<p class="note">Premium paid lounge featuring art walls by renowned domestic and international artists, with happy hour service.</p>
+<div class="row"><span class="rl">Hours</span><span class="rv">07:00 – 22:00</span></div>
+<div class="row"><span class="rl">Access</span><span class="rv hi">Paid (included for Corner Suite & above)</span></div>
+</div>`
+  ]},
+  rooms:{title:'Room Guide',tabs:['Guest Rooms','Suites','Room Specs'],panels:[
+`<div class="sec"><div class="sec-ttl">Superior Room · 22㎡ · 90 rooms</div>
+<div class="card"><div class="card-b">European-style refined elegance. Cozy modern luxury retreat.<br>• 1 Queen bed (76) &nbsp;|&nbsp; 2 Singles (12) &nbsp;|&nbsp; Accessible room (2)</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">Deluxe Room · 92 rooms</div>
+<div class="card"><div class="card-b">Open city views and N Seoul Tower views. Fully separate bedroom, bathroom, and powder room with LED lighting & magnifier.<br>• 1 Queen bed (standard) &nbsp;|&nbsp; Hollywood room, 2 Singles (34)</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">Premier Room · 57 rooms</div>
+<div class="card"><div class="card-b">High-floor rooms with N Tower + Gangnam city views. Floor-to-ceiling windows, couch sofa, Smart TV Chromecast.<br>• 1 Queen bed</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">Premier Room (Massage Chair)</div>
+<div class="card"><div class="card-b">Premier room with added <b>Ceragem massage chair</b>. Designed for ultimate relaxation and recovery after a long day.</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">Premier Pool Room · 34㎡ · 4 rooms <span class="tag">Signature</span></div>
+<div class="card"><div class="card-b">AC Hotel's signature room. <b>All-season private outdoor pool</b> on private terrace. Table and sofa for parties and entertainment. 1 Queen bed.</div></div>
+</div>
+<div class="cta">Reservations <b>02.2050.6000</b> &nbsp;·&nbsp; <a href="https://www.marriott.co.kr/hotels/travel/selag-ac-hotel-seoul-gangnam/">Book Online →</a></div>`,
+
+`<div class="sec"><div class="sec-ttl">Corner Suite · 44㎡ · 2 rooms</div>
+<div class="card"><div class="card-b">European-inspired refined décor. Fully separate bedroom, living room & bathroom. <b>Premier Lounge access</b> + dining benefits included. 1 King bed.</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">Premier Suite · 2 rooms</div>
+<div class="card"><div class="card-b">Bedroom + spacious living room + dining area. <b>Coffee machine & wine cellar</b> included. Attentive service and premium benefits. 1 King bed.</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">Premier Pool Suite · 68㎡ · 1 room only <span class="tag">Ultimate</span></div>
+<div class="card"><div class="card-b">The one and only. Bedroom + living room + dining + bathroom + powder room, all complete.<br><b>All-season outdoor private pool</b> + Styler clothing care appliance.<br>Ideal for private parties and exclusive entertainment. 1 King bed.</div></div>
+</div>
+<div class="cta">Reservations <b>02.2050.6000</b> &nbsp;·&nbsp; <a href="https://www.marriott.co.kr/hotels/travel/selag-ac-hotel-seoul-gangnam/">Book Online →</a></div>`,
+
+`<div class="sec"><div class="sec-ttl">Room Type Specs (282 rooms total)</div>
+<div class="row"><span class="rl">Superior (Queen)</span><span class="rv">22㎡ · 76 rooms</span></div>
+<div class="row"><span class="rl">Superior (2 Singles)</span><span class="rv">22㎡ · 12 rooms</span></div>
+<div class="row"><span class="rl">Superior (Accessible)</span><span class="rv">22㎡ · 2 rooms</span></div>
+<div class="row"><span class="rl">Deluxe (Queen)</span><span class="rv">92 rooms</span></div>
+<div class="row"><span class="rl">Hollywood (2 Singles)</span><span class="rv">34 rooms</span></div>
+<div class="row"><span class="rl">Premier (Queen)</span><span class="rv">57 rooms</span></div>
+<div class="row"><span class="rl">Premier Pool (Queen)</span><span class="rv">34㎡ · 4 rooms</span></div>
+<div class="row"><span class="rl">Corner Suite (King)</span><span class="rv">44㎡ · 2 rooms</span></div>
+<div class="row"><span class="rl">Premier Suite (King)</span><span class="rv">2 rooms</span></div>
+<div class="row"><span class="rl">Premier Pool Suite (King)</span><span class="rv hi">68㎡ · 1 room</span></div>
+<div class="row"><span class="rl" style="font-weight:500">Total</span><span class="rv hi" style="font-weight:500">282 rooms</span></div>
+</div>
+<div class="cta">Reservations <b>02.2050.6000</b></div>`
+  ]},
+  facility:{title:'Hotel Facilities',tabs:['Fitness & Sauna','Other Services'],panels:[
+`<div class="sec"><div class="sec-ttl">AC Fitness · B1</div>
+<p class="note">Premium fitness center with state-of-the-art equipment for health and lifestyle enhancement.</p>
+<div class="row"><span class="rl">Hours</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">Membership</span><span class="rv hi">6 & 12-month programs available</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">AC Sauna · B1</div>
+<p class="note">A sanctuary for body and mind — relieving stress and restoring vitality.</p>
+<div class="row"><span class="rl">Hours</span><span class="rv">06:00 – 23:00</span></div>
+<div class="row"><span class="rl">Closed</span><span class="rv hi">First Monday of each month</span></div>
+<div class="row"><span class="rl">Enquiries</span><span class="rv hi">02.2050.6000</span></div>
+</div>`,
+
+`<div class="sec"><div class="sec-ttl">Self Luggage Lockers · 1F</div>
+<div class="row"><span class="rl">Hours</span><span class="rv hi">24 hours</span></div>
+<div class="row"><span class="rl">For</span><span class="rv">Hotel guests</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">Event & Meeting Room · 2F</div>
+<div class="card"><div class="card-b">Modern, sophisticated interior with state-of-the-art AV facilities. Optimized for international events, corporate meetings, seminars, conferences, and family events.</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">Hotel Information</div>
+<div class="row"><span class="rl">Address</span><span class="rv">10 Teheran-ro 25-gil, Seoul</span></div>
+<div class="row"><span class="rl">Phone</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">Email</span><span class="rv">rsvn@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">WiFi Network</span><span class="rv hi">AC_HOTEL_GUEST</span></div>
+<div class="row"><span class="rl">WiFi Password</span><span class="rv hi">acseoul2024</span></div>
+</div>`
+  ]},
+  membership:{title:'Membership',tabs:['SODOWE PRESTIGE','Fitness & Sauna','SODOWE PLUS'],panels:[
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">SODOWE PRESTIGE</div>
+<div class="mem-price">₩650,000 (excl. VAT)</div>
+<div class="mem-item"><b>Deluxe Room 1 night + Breakfast for 2</b> — 1 voucher</div>
+<div class="mem-item"><b>F&B ₩50,000 voucher</b> — 3 vouchers</div>
+<div class="mem-item"><b>AC Fitness & Sauna</b> — 5 use vouchers</div>
+<div class="mem-item"><b>KLOUD Rooftop Bar</b> — 2 glasses of wine OR 2 signature cocktails — 1 voucher</div>
+</div>
+<div class="cta">Membership enquiries <b>02.2050.6000</b></div>`,
+
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">FITNESS AND SAUNA</div>
+<div class="mem-price">6 months ₩2,400,000 &nbsp;|&nbsp; 1 year ₩4,400,000 (excl. VAT)</div>
+<div class="mem-item">Locker key — 1 month <b>₩30,000</b> / 6 months <b>₩180,000</b> / 12 months <b>₩330,000</b> (excl. VAT)</div>
+<div class="mem-item">Member monthly parking — <b>₩75,000</b> (VAT incl.) · Max 3 hrs/day; ₩1,000 per 10 min after</div>
+<div class="mem-item">Member daily parking — <b>₩5,000</b> (VAT incl.) · Max 3 hrs; ₩1,000 per 10 min after</div>
+</div>
+<div class="sec"><div class="sec-ttl">Facility Hours</div>
+<div class="row"><span class="rl">AC Fitness · B1</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">AC Sauna · B1</span><span class="rv">06:00 – 23:00</span></div>
+<div class="row"><span class="rl">Sauna closed</span><span class="rv hi">First Monday of each month</span></div>
+</div>
+<div class="cta">Membership enquiries <b>02.2050.6000</b></div>`,
+
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">SODOWE PLUS</div>
+<div class="mem-price">FREE to join</div>
+<div class="mem-item">AC Kitchen lunch & dinner <b>10% discount</b> (up to 10 guests)<br><span style="font-size:10px;color:#6a6865">* Not applicable for IRD/banquets; cannot combine with other promotions; not valid May 5, Dec 24/25/31</span></div>
+<div class="mem-item">Room rate <b>5% discount</b> (only when booking by phone through reservations dept.)</div>
+</div>
+<div class="cta">Membership enquiries <b>02.2050.6000</b></div>`
+  ]},
+  events:{title:'Events & Wedding',tabs:['Wedding','1st Birthday','Family & Corporate'],panels:[
+`<div class="sec"><div class="sec-ttl">Bespoke Wedding · 2F & KLOUD 21F</div>
+<p class="note">AC Hotel's expert team provides attentive, detail-driven consulting for a flawless event. From international conferences to intimate gatherings, every space is optimized.</p>
+<div class="card"><div class="card-t">Bespoke Wedding (2F)</div><div class="card-b">A one-of-a-kind wedding curated with personalized color and design, signature menus, and bespoke service — yours alone.</div></div>
+<div class="card"><div class="card-t">KLOUD Rooftop Small Wedding (21F)</div><div class="card-b">Intimate small weddings and elegant evening parties on the 21F outdoor terrace with dazzling Gangnam city views.</div></div>
+</div>
+<div class="cta">Wedding enquiries <b>02.2050.6073</b><br>sm4@acseoulgangnam.com</div>`,
+
+`<div class="sec"><div class="sec-ttl">1st Birthday Party</div>
+<p class="note">Celebrate your child's first birthday at AC Hotel with a luxurious banquet hall and a fully customized package. Book now and enjoy special benefits.</p>
+<div class="card"><div class="card-t">Tailored Birthday Package</div><div class="card-b">Venue setup, catering, photo zones, and exclusive benefits — all handled for you.</div></div>
+</div>
+<div class="cta">Enquiries <b>02.2050.6073</b> / sm4@acseoulgangnam.com</div>`,
+
+`<div class="sec"><div class="sec-ttl">Family & Corporate Events</div>
+<div class="card"><div class="card-t">Family Events</div><div class="card-b">Birthday banquets, anniversaries, and milestone celebrations. Handled perfectly from start to finish.<br>Contact <b>02.2050.6073</b> / sm4@acseoulgangnam.com</div></div>
+<div class="card"><div class="card-t">Corporate Events & Conferences</div><div class="card-b">International events, seminars, conferences, and corporate meetings with state-of-the-art AV (2F).<br>Contact <b>02.2050.6068</b> / sm6@acseoulgangnam.com</div></div>
+</div>`,
+  ]},
+  tour:{title:'Attractions & Transport',tabs:['Nearby','Transport'],panels:[
+`<div class="sec"><div class="sec-ttl">Nearby Attractions</div>
+<div class="card"><div class="tag">5 min walk</div><div class="card-t">Gangnam Station</div><div class="card-b">Department stores, malls, and restaurants concentrated in Gangnam's core.</div></div>
+<div class="card"><div class="tag">15 min walk</div><div class="card-t">SMTOWN MUSEUM</div><div class="card-b">Immersive K-POP culture experience. Open 11:00–20:00.</div></div>
+<div class="card"><div class="tag">10 min taxi</div><div class="card-t">COEX Mall & Starfield Library</div><div class="card-b">Massive underground mall with the stunning Starfield Library inside.</div></div>
+<div class="card"><div class="tag">10 min taxi</div><div class="card-t">Bongeunsa Temple</div><div class="card-b">Serene 1,200-year-old Buddhist temple amid the modern cityscape.</div></div>
+<div class="card"><div class="tag">15 min taxi</div><div class="card-t">Apgujeong Rodeo Street</div><div class="card-b">Seoul's top trendy fashion and dining destination.</div></div>
+</div>`,
+`<div class="sec"><div class="sec-ttl">Transport</div>
+<div class="row"><span class="rl">Address</span><span class="rv">10 Teheran-ro 25-gil, Seoul</span></div>
+<div class="row"><span class="rl">Subway</span><span class="rv">Gangnam Stn, Line 2 (5 min walk)</span></div>
+<div class="row"><span class="rl">Airport Limousine</span><span class="rv hi">Bus 6001 (Incheon)</span></div>
+<div class="row"><span class="rl">Taxi App</span><span class="rv">Kakao T / UT</span></div>
+</div>
+<div class="cta">Transport assistance: <b>02.2050.6000</b></div>`
+  ]},
+  request:{title:'Requests & Complaints',tabs:['Room Requests','All Contacts'],panels:[
+`<div class="sec"><div class="sec-ttl">In-Room Requests</div>
+<div class="row"><span class="rl">Extra towels</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">Extra amenities</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">Pillow / bedding change</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">Housekeeping</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">Available</span><span class="rv">24 hours</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">Complaints</div>
+<div class="card"><div class="card-t">Immediate assistance</div><div class="card-b">Temperature, equipment, noise — call <b>02.2050.6000</b> for immediate resolution.</div></div>
+<div class="card"><div class="card-t">Marriott Bonvoy</div><div class="card-b">Points and membership benefits assistance at Front Desk.</div></div>
+</div>`,
+`<div class="sec"><div class="sec-ttl">All Contacts</div>
+<div class="row"><span class="rl">Front Desk</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">Reservation email</span><span class="rv">rsvn@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">AC Kitchen</span><span class="rv hi">02.2050.6034</span></div>
+<div class="row"><span class="rl">KLOUD Rooftop Bar</span><span class="rv hi">02.2050.6035</span></div>
+<div class="row"><span class="rl">Wedding / Birthday / Family</span><span class="rv hi">02.2050.6073</span></div>
+<div class="row"><span class="rl">Wedding / Family email</span><span class="rv">sm4@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">Corporate Events</span><span class="rv hi">02.2050.6068</span></div>
+<div class="row"><span class="rl">Corporate email</span><span class="rv">sm6@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">Membership</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">WiFi</span><span class="rv hi">AC_HOTEL_GUEST / acseoul2024</span></div>
+</div>`
+  ]}
+ }
+},
+
+/* ────────────────── 中文 ────────────────── */
+zh:{
+ wt:'欢迎光临，尊贵的宾客',ws:'请选择所需服务',bl:'返回',
+ menu:[
+  {i:'🍽',l:'餐饮 & 饮品',d:'AC厨房·客房送餐·KLOUD天台酒吧·休息室',k:'dining'},
+  {i:'🛏',l:'客房介绍',d:'房型·套房·客房规格表',k:'rooms'},
+  {i:'🏋',l:'酒店设施',d:'健身·桑拿·其他服务',k:'facility'},
+  {i:'💎',l:'会员服务',d:'SODOWE PRESTIGE·健身桑拿·PLUS',k:'membership'},
+  {i:'🎉',l:'活动 & 婚礼',d:'婚礼·满月宴·家庭·企业宴会',k:'events'},
+  {i:'📍',l:'景点 & 交通',d:'江南景点·交通指引',k:'tour'},
+  {i:'🛎',l:'投诉 & 请求',d:'服务请求·联系方式',k:'request'},
+ ],
+ s:{
+  dining:{title:'餐饮 & 饮品',tabs:['AC厨房','IRD (客房送餐)','KLOUD天台吧','休息室'],panels:[
+`<div class="sec"><div class="sec-ttl">AC厨房 — 全天候自助餐 · 2F</div>
+<p class="note">融合现代欧式风情的全天候自助餐厅，采用有机食材，呈现欧洲各地精彩料理。</p>
+<div class="row"><span class="rl">早餐（每日）</span><span class="rv">06:30 – 10:00</span></div>
+<div class="row"><span class="rl">平日午餐（周一~五，节假日除外）</span><span class="rv">11:30 – 14:00</span></div>
+<div class="row"><span class="rl">周末及节假日午餐</span><span class="rv">12:00 – 14:30</span></div>
+<div class="row"><span class="rl">晚餐自助（每日）</span><span class="rv">18:00 – 21:00</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">长期折扣（午餐 & 晚餐自助）</div>
+<ul class="ul">
+<li>军人·警察·消防员 — 本人<b>5折</b>，同行者<b>85折</b>（最多10人）<br><span style="padding-left:12px;font-size:10px;">平日午餐3人以上 / 周末·节假日4人以上</span></li>
+<li>当月生日者 — 本人<b>5折</b>，同行者<b>9折</b></li>
+<li>住店客人 — 本人<b>5折</b>，同行者<b>85折</b></li>
+<li>72个月（6岁）以下儿童 — <b>免费</b></li>
+</ul></div>
+<div class="cta">预订咨询 <b>02.2050.6034</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">IRD — 客房送餐服务</div>
+<p class="note">足不出户，在房间内享用精选美食。拨打前台电话，我们将尽快将餐食送至您的房间。</p>
+<div class="row"><span class="rl">服务时间</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">如何点餐</span><span class="rv hi">拨打客房内线电话</span></div>
+<div class="row"><span class="rl">菜单</span><span class="rv">早餐·早午餐·午餐·晚餐·小食</span></div>
+<div class="row"><span class="rl">配送时间</span><span class="rv">约30分钟</span></div>
+</div>
+<div class="card"><div class="card-t">温馨提示</div><div class="card-b">房间内备有纸质菜单。如有饮食需求（过敏、素食等），请在点餐时告知工作人员。另需支付服务费。</div></div>
+<div class="cta">客房送餐 <b>02.2050.6000</b>（前台）</div>`,
+
+`<div class="sec"><div class="sec-ttl">KLOUD天台酒吧 · 21F</div>
+<p class="note">俯瞰江南城市全景，享用单一麦芽威士忌、葡萄酒、鸡尾酒及晚餐。户外露台可举办私人活动、小型婚礼及晚宴派对。</p>
+<div class="row"><span class="rl">营业时间</span><span class="rv">18:00 – 01:00</span></div>
+<div class="row"><span class="rl">最后点单</span><span class="rv hi">23:30</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">长期折扣</div>
+<div class="card"><div class="card-b">万豪Bonvoy会员·企业客户·住店客人 <b>9折优惠</b></div></div>
+</div>
+<div class="cta">预订咨询 <b>02.2050.6035</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">AC休息室 · 1F</div>
+<div class="row"><span class="rl">营业时间</span><span class="rv">07:00 – 22:00</span></div>
+<div class="row"><span class="rl">免费提供</span><span class="rv hi">咖啡 & 饼干</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">高级休息室 · 1F</div>
+<p class="note">设有知名艺术家作品墙的付费高级休息室，含快乐时光服务。转角套房以上客人可享受相关权益。</p>
+<div class="row"><span class="rl">营业时间</span><span class="rv">07:00 – 22:00</span></div>
+<div class="row"><span class="rl">收费说明</span><span class="rv hi">付费（转角套房以上含此权益）</span></div>
+</div>`
+  ]},
+  rooms:{title:'客房介绍',tabs:['标准客房','套房','客房规格'],panels:[
+`<div class="sec"><div class="sec-ttl">超级客房 · 22㎡ · 90间</div>
+<div class="card"><div class="card-b">欧式摩登风格，温馨舒适。• 大床房76间 | 双单人床12间 | 无障碍客房2间</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">豪华客房 · 92间</div>
+<div class="card"><div class="card-b">城市及N首尔塔全景。卧室·浴室·化妆间完全独立。化妆间配备LED灯及放大镜。• 大床房 | 好莱坞双单人床34间</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">高级客房 · 57间</div>
+<div class="card"><div class="card-b">高层N首尔塔+江南城景。落地玻璃自然采光，沙发椅，智能电视Chromecast。• 大床房</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">高级客房（按摩椅）</div>
+<div class="card"><div class="card-b">在高级客房基础上配备<b>赛乐仁按摩椅</b>，专注疗愈放松。</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">高级泳池房 · 34㎡ · 4间 <span class="tag">签名房型</span></div>
+<div class="card"><div class="card-b">露台设<b>四季私人泳池</b>。配备聚会用餐桌及沙发。大床房。</div></div>
+</div>
+<div class="cta">预订 <b>02.2050.6000</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">转角套房 · 44㎡ · 2间</div>
+<div class="card"><div class="card-b">欧式风情装潢，卧室·客厅·浴室完全独立。含<b>高级休息室权益</b>及餐饮优惠。特大床。</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">高级套房 · 2间</div>
+<div class="card"><div class="card-b">卧室+宽敞客厅+餐厅。配备<b>咖啡机及红酒柜</b>。贴心服务与专属权益。特大床。</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">高级泳池套房 · 68㎡ · 仅1间 <span class="tag">至尊</span></div>
+<div class="card"><div class="card-b">全套空间完备：卧室+客厅+餐厅+浴室+化妆间。<b>四季室外私人泳池</b>+衣物护理机。完美私人派对空间。特大床。</div></div>
+</div>
+<div class="cta">预订 <b>02.2050.6000</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">客房规格（共282间）</div>
+<div class="row"><span class="rl">超级客房（大床）</span><span class="rv">22㎡ · 76间</span></div>
+<div class="row"><span class="rl">超级客房（双单床）</span><span class="rv">22㎡ · 12间</span></div>
+<div class="row"><span class="rl">超级客房（无障碍）</span><span class="rv">22㎡ · 2间</span></div>
+<div class="row"><span class="rl">豪华客房（大床）</span><span class="rv">92间</span></div>
+<div class="row"><span class="rl">好莱坞客房（双单床）</span><span class="rv">34间</span></div>
+<div class="row"><span class="rl">高级客房（大床）</span><span class="rv">57间</span></div>
+<div class="row"><span class="rl">高级泳池房</span><span class="rv">34㎡ · 4间</span></div>
+<div class="row"><span class="rl">转角套房</span><span class="rv">44㎡ · 2间</span></div>
+<div class="row"><span class="rl">高级套房</span><span class="rv">2间</span></div>
+<div class="row"><span class="rl">高级泳池套房</span><span class="rv hi">68㎡ · 1间</span></div>
+<div class="row"><span class="rl" style="font-weight:500">合计</span><span class="rv hi" style="font-weight:500">282间</span></div>
+</div>`
+  ]},
+  facility:{title:'酒店设施',tabs:['健身 & 桑拿','其他服务'],panels:[
+`<div class="sec"><div class="sec-ttl">AC健身中心 · B1</div>
+<div class="row"><span class="rl">开放时间</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">会员制</span><span class="rv hi">6·12个月方案</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">AC桑拿 · B1</div>
+<div class="row"><span class="rl">开放时间</span><span class="rv">06:00 – 23:00</span></div>
+<div class="row"><span class="rl">休馆日</span><span class="rv hi">每月第一个周一</span></div>
+</div>`,
+
+`<div class="sec"><div class="sec-ttl">自助行李寄存 · 1F</div>
+<div class="row"><span class="rl">开放时间</span><span class="rv hi">24小时</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">酒店联系方式</div>
+<div class="row"><span class="rl">地址</span><span class="rv">首尔市德黑兰路25街10号</span></div>
+<div class="row"><span class="rl">总机</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">预订邮件</span><span class="rv">rsvn@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">WiFi</span><span class="rv hi">AC_HOTEL_GUEST</span></div>
+<div class="row"><span class="rl">WiFi密码</span><span class="rv hi">acseoul2024</span></div>
+</div>`
+  ]},
+  membership:{title:'会员服务',tabs:['SODOWE PRESTIGE','健身 & 桑拿','SODOWE PLUS'],panels:[
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">SODOWE PRESTIGE</div>
+<div class="mem-price">₩650,000（不含税）</div>
+<div class="mem-item"><b>豪华客房1晚+2人早餐</b>券 1张</div>
+<div class="mem-item"><b>餐饮消费券₩50,000</b> 3张</div>
+<div class="mem-item"><b>AC健身及桑拿</b>使用券 5张</div>
+<div class="mem-item"><b>KLOUD天台酒吧</b>葡萄酒2杯或招牌鸡尾酒2杯券 1张</div>
+</div>
+<div class="cta">会员咨询 <b>02.2050.6000</b></div>`,
+
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">FITNESS AND SAUNA</div>
+<div class="mem-price">6个月 ₩2,400,000 &nbsp;|&nbsp; 1年 ₩4,400,000（不含税）</div>
+<div class="mem-item">储物柜钥匙 — 1个月<b>₩30,000</b>/6个月<b>₩180,000</b>/12个月<b>₩330,000</b>（不含税）</div>
+<div class="mem-item">会员月停车 — <b>₩75,000</b>（含税）每日1次最多3小时/超出10分钟₩1,000</div>
+<div class="mem-item">会员日停车 — <b>₩5,000</b>（含税）每日1次最多3小时/超出10分钟₩1,000</div>
+</div>
+<div class="sec"><div class="sec-ttl">设施开放时间</div>
+<div class="row"><span class="rl">AC健身中心</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">AC桑拿</span><span class="rv">06:00 – 23:00</span></div>
+<div class="row"><span class="rl">桑拿休馆</span><span class="rv hi">每月第一个周一</span></div>
+</div>
+<div class="cta">会员咨询 <b>02.2050.6000</b></div>`,
+
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">SODOWE PLUS</div>
+<div class="mem-price">免费加入</div>
+<div class="mem-item">AC厨房午餐·晚餐自助 <b>9折优惠</b>（最多10人）<br><span style="font-size:10px;color:#6a6865">*不适用于客房送餐/宴会；不可与其他优惠叠加；5月5日、12月24·25·31日不适用</span></div>
+<div class="mem-item">客房价格 <b>95折优惠</b>（仅限通过预订部门电话预订时享受）</div>
+</div>
+<div class="cta">会员咨询 <b>02.2050.6000</b></div>`
+  ]},
+  events:{title:'活动 & 婚礼',tabs:['婚礼','满月宴','家庭·企业'],panels:[
+`<div class="card"><div class="card-t">量身定制婚礼 (2F)</div><div class="card-b">专属婚礼策划，个性化布置与签名餐饮，打造世界上独一无二的完美婚礼。</div></div>
+<div class="card"><div class="card-t">KLOUD天台小型婚礼 (21F)</div><div class="card-b">21F户外露台，俯瞰江南夜景，举办浪漫小型婚礼及晚宴派对。</div></div>
+<div class="cta">婚礼咨询 <b>02.2050.6073</b><br>sm4@acseoulgangnam.com</div>`,
+
+`<div class="sec"><div class="sec-ttl">宝宝一周岁宴</div>
+<div class="card"><div class="card-b">豪华宴会厅+全套定制服务，留住孩子人生中最珍贵的第一个生日。现在预约还有专属优惠！</div></div>
+</div>
+<div class="cta">咨询 <b>02.2050.6073</b> / sm4@acseoulgangnam.com</div>`,
+
+`<div class="card"><div class="card-t">家庭活动</div><div class="card-b">父母寿宴、纪念日等家庭聚会，从策划到收尾全程完美服务。<br><b>02.2050.6073</b> / sm4@acseoulgangnam.com</div></div>
+<div class="card"><div class="card-t">企业宴会</div><div class="card-b">国际会议、研讨会、商务会议，配备最先进AV设备(2F)。<br><b>02.2050.6068</b> / sm6@acseoulgangnam.com</div></div>`
+  ]},
+  tour:{title:'景点 & 交通',tabs:['周边景点','交通指引'],panels:[
+`<div class="sec"><div class="sec-ttl">周边景点</div>
+<div class="card"><div class="tag">步行5分钟</div><div class="card-t">江南站商圈</div><div class="card-b">百货·购物中心·餐饮集聚的江南核心区。</div></div>
+<div class="card"><div class="tag">步行15分钟</div><div class="card-t">SMTOWN MUSEUM</div><div class="card-b">K-POP文化体验热门景点。11:00–20:00</div></div>
+<div class="card"><div class="tag">打车10分钟</div><div class="card-t">COEX Mall & 星空图书馆</div><div class="card-b">超大地下购物中心与令人叹为观止的星空图书馆。</div></div>
+<div class="card"><div class="tag">打车10分钟</div><div class="card-t">奉恩寺</div><div class="card-b">江南都心中的千年古刹。</div></div>
+<div class="card"><div class="tag">打车15分钟</div><div class="card-t">狎鸥亭罗德奥街</div><div class="card-b">首尔顶级时尚餐饮街区。</div></div>
+</div>`,
+`<div class="sec"><div class="sec-ttl">交通指引</div>
+<div class="row"><span class="rl">地址</span><span class="rv">首尔市德黑兰路25街10号</span></div>
+<div class="row"><span class="rl">地铁</span><span class="rv">江南站2号线（步行5分钟）</span></div>
+<div class="row"><span class="rl">机场大巴</span><span class="rv hi">6001路（仁川机场）</span></div>
+<div class="row"><span class="rl">打车App</span><span class="rv">Kakao T / UT</span></div>
+</div>
+<div class="cta">交通咨询 <b>02.2050.6000</b></div>`
+  ]},
+  request:{title:'投诉 & 请求',tabs:['客房请求','联系方式'],panels:[
+`<div class="sec"><div class="sec-ttl">客房服务请求</div>
+<div class="row"><span class="rl">加毛巾</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">加洗漱用品</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">更换枕头/床品</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">客房清洁</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">服务时间</span><span class="rv">24小时</span></div>
+</div>
+<div class="card"><div class="card-t">即时处理</div><div class="card-b">温度调节、设备故障、噪音等拨打 <b>02.2050.6000</b> 即刻处理。</div></div>`,
+`<div class="sec"><div class="sec-ttl">主要联系方式</div>
+<div class="row"><span class="rl">前台</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">预订邮箱</span><span class="rv">rsvn@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">AC厨房</span><span class="rv hi">02.2050.6034</span></div>
+<div class="row"><span class="rl">KLOUD酒吧</span><span class="rv hi">02.2050.6035</span></div>
+<div class="row"><span class="rl">婚礼/满月宴/家庭</span><span class="rv hi">02.2050.6073</span></div>
+<div class="row"><span class="rl">企业宴会</span><span class="rv hi">02.2050.6068</span></div>
+<div class="row"><span class="rl">WiFi</span><span class="rv hi">AC_HOTEL_GUEST / acseoul2024</span></div>
+</div>`
+  ]}
+ }
+},
+
+/* ────────────────── 日本語 ────────────────── */
+ja:{
+ wt:'ようこそ、ご滞在をお楽しみください',ws:'ご希望のサービスをお選びください',bl:'戻る',
+ menu:[
+  {i:'🍽',l:'ダイニング & ビバレッジ',d:'ACキッチン·IRD·KLOUDルーフトップバー·ラウンジ',k:'dining'},
+  {i:'🛏',l:'お部屋のご案内',d:'ルームタイプ·スイート·仕様一覧',k:'rooms'},
+  {i:'🏋',l:'ホテル施設',d:'フィットネス·サウナ·その他サービス',k:'facility'},
+  {i:'💎',l:'メンバーシップ',d:'SODOWE PRESTIGE·健身桑拿·PLUS',k:'membership'},
+  {i:'🎉',l:'イベント & ウェディング',d:'ウェディング·1歳誕生日·ファミリー·法人',k:'events'},
+  {i:'📍',l:'観光 & 交通',d:'江南周辺スポット·交通案内',k:'tour'},
+  {i:'🛎',l:'リクエスト & 苦情',d:'サービスご要望·連絡先一覧',k:'request'},
+ ],
+ s:{
+  dining:{title:'ダイニング & ビバレッジ',tabs:['ACキッチン','IRD (ルームサービス)','KLOUDルーフトップ','ラウンジ'],panels:[
+`<div class="sec"><div class="sec-ttl">ACキッチン — 終日ビュッフェ · 2F</div>
+<p class="note">オーガニック食材を使ったモダンヨーロピアンスタイルの終日ビュッフェ。欧州各地の多彩な料理をご堪能ください。</p>
+<div class="row"><span class="rl">朝食（毎日）</span><span class="rv">06:30 – 10:00</span></div>
+<div class="row"><span class="rl">平日ランチ（月〜金、祝日除く）</span><span class="rv">11:30 – 14:00</span></div>
+<div class="row"><span class="rl">週末・祝日ランチ</span><span class="rv">12:00 – 14:30</span></div>
+<div class="row"><span class="rl">ディナービュッフェ（毎日）</span><span class="rv">18:00 – 21:00</span></div>
+<div class="row"><span class="rl">ブレイク（平日）</span><span class="rv">10:00–11:30、14:00–18:00</span></div>
+<div class="row"><span class="rl">ブレイク（週末・祝日）</span><span class="rv">10:00–12:00、14:30–18:00</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">常時割引（ランチ & ディナービュッフェ）</div>
+<ul class="ul">
+<li>軍人・警察・消防士 — ご本人<b>50%OFF</b>・同行者<b>15%OFF</b>（最大10名）<br><span style="padding-left:12px;font-size:10px;">平日ランチ3名以上 / 週末・祝日4名以上</span></li>
+<li>当月お誕生日のお客様 — ご本人<b>50%OFF</b>・同行者<b>10%OFF</b></li>
+<li>宿泊者 — ご本人<b>50%OFF</b>・同行者<b>15%OFF</b></li>
+<li>72ヶ月（6歳）以下のお子様 — <b>無料</b>（48ヶ月から拡大）</li>
+</ul></div>
+<div class="cta">ご予約 <b>02.2050.6034</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">KLOUDルーフトップバー · 21F</div>
+<p class="note">江南の華やかな夜景を望みながら、シングルモルトウイスキー、ワイン、カクテル＆ディナーをご堪能。屋外テラスでのスモールウェディングや夜会も承ります。</p>
+<div class="row"><span class="rl">営業時間</span><span class="rv">18:00 – 01:00</span></div>
+<div class="row"><span class="rl">ラストオーダー</span><span class="rv hi">23:30</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">常時割引</div>
+<div class="card"><div class="card-b">Marriott Bonvoyメンバー・法人・宿泊者 <b>10%OFF</b></div></div>
+</div>
+<div class="cta">ご予約 <b>02.2050.6035</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">ACラウンジ · 1F</div>
+<div class="row"><span class="rl">営業時間</span><span class="rv">07:00 – 22:00</span></div>
+<div class="row"><span class="rl">無料提供</span><span class="rv hi">コーヒー & クッキー</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">プレミアラウンジ · 1F</div>
+<p class="note">著名アーティストのアートウォールを配した有料プレミアムラウンジ。ハッピーアワー含む。コーナースイート以上のお客様は特典として利用可。</p>
+<div class="row"><span class="rl">営業時間</span><span class="rv">07:00 – 22:00</span></div>
+<div class="row"><span class="rl">料金</span><span class="rv hi">有料（コーナースイート以上は含む）</span></div>
+</div>`
+  ]},
+  rooms:{title:'お部屋のご案内',tabs:['スタンダード','スイートルーム','客室仕様'],panels:[
+`<div class="sec"><div class="sec-ttl">スペリオルルーム · 22㎡ · 90室</div>
+<div class="card"><div class="card-b">欧州モダンスタイルの洗練された空間。• 1 Queen bed (76室) | 2 Singles (12室) | バリアフリー (2室)</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">デラックスルーム · 92室</div>
+<div class="card"><div class="card-b">都心・Nソウルタワー景観。寝室・浴室・パウダールーム完全独立。LED照明＆拡大鏡付き。• 1 Queen bed | ハリウッドルーム 2 Singles (34室)</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">プレミアルーム · 57室</div>
+<div class="card"><div class="card-b">高層階からNタワー+江南シティビュー。床から天井までの窓、カウチソファ、スマートTV Chromecast。• 1 Queen bed</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">プレミアルーム（マッサージチェア）</div>
+<div class="card"><div class="card-b">プレミアルームに<b>セラジェムマッサージチェア</b>を追加。疲れを癒す癒し特化型客室。</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">プレミアプールルーム · 34㎡ · 4室 <span class="tag">シグネチャー</span></div>
+<div class="card"><div class="card-b">テラスに<b>四季対応プライベートプール</b>完備。パーティー＆エンターテインメント用テーブル・ソファ。1 Queen bed。</div></div>
+</div>
+<div class="cta">ご予約 <b>02.2050.6000</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">コーナースイート · 44㎡ · 2室</div>
+<div class="card"><div class="card-b">欧州感性の洗練されたインテリア。寝室・リビング・浴室完全独立。<b>プレミアラウンジ特典</b>+ダイニング特典込み。1 King bed。</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">プレミアスイート · 2室</div>
+<div class="card"><div class="card-b">寝室+広々リビング+ダイニング。<b>コーヒーメーカー＆ワインセラー</b>完備。きめ細かなサービスと充実した特典。1 King bed。</div></div>
+</div>
+<div class="sec"><div class="sec-ttl">プレミアプールスイート · 68㎡ · 全1室 <span class="tag">最上級</span></div>
+<div class="card"><div class="card-b">寝室+リビング+ダイニング+浴室+パウダールーム完備。<b>四季対応屋外プライベートプール</b>+スタイラー。プライベートパーティーに最適。1 King bed。</div></div>
+</div>
+<div class="cta">ご予約 <b>02.2050.6000</b></div>`,
+
+`<div class="sec"><div class="sec-ttl">客室仕様一覧（全282室）</div>
+<div class="row"><span class="rl">スペリオル（Queen）</span><span class="rv">22㎡ · 76室</span></div>
+<div class="row"><span class="rl">スペリオル（2 Singles）</span><span class="rv">22㎡ · 12室</span></div>
+<div class="row"><span class="rl">スペリオル（バリアフリー）</span><span class="rv">22㎡ · 2室</span></div>
+<div class="row"><span class="rl">デラックス（Queen）</span><span class="rv">92室</span></div>
+<div class="row"><span class="rl">ハリウッド（2 Singles）</span><span class="rv">34室</span></div>
+<div class="row"><span class="rl">プレミア（Queen）</span><span class="rv">57室</span></div>
+<div class="row"><span class="rl">プレミアプール（Queen）</span><span class="rv">34㎡ · 4室</span></div>
+<div class="row"><span class="rl">コーナースイート（King）</span><span class="rv">44㎡ · 2室</span></div>
+<div class="row"><span class="rl">プレミアスイート（King）</span><span class="rv">2室</span></div>
+<div class="row"><span class="rl">プレミアプールスイート（King）</span><span class="rv hi">68㎡ · 1室</span></div>
+<div class="row"><span class="rl" style="font-weight:500">合計</span><span class="rv hi" style="font-weight:500">282室</span></div>
+</div>`
+  ]},
+  facility:{title:'ホテル施設',tabs:['フィットネス & サウナ','その他'],panels:[
+`<div class="sec"><div class="sec-ttl">ACフィットネス · B1</div>
+<div class="row"><span class="rl">営業時間</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">メンバーシップ</span><span class="rv hi">6・12ヶ月プログラム</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">ACサウナ · B1</div>
+<div class="row"><span class="rl">営業時間</span><span class="rv">06:00 – 23:00</span></div>
+<div class="row"><span class="rl">休館日</span><span class="rv hi">毎月第1月曜日</span></div>
+</div>`,
+
+`<div class="sec"><div class="sec-ttl">セルフ荷物ロッカー · 1F</div>
+<div class="row"><span class="rl">利用時間</span><span class="rv hi">24時間</span></div>
+</div>
+<div class="sec"><div class="sec-ttl">ホテル連絡先</div>
+<div class="row"><span class="rl">住所</span><span class="rv">ソウル市テヘラン路25街10</span></div>
+<div class="row"><span class="rl">代表電話</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">予約メール</span><span class="rv">rsvn@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">WiFi</span><span class="rv hi">AC_HOTEL_GUEST</span></div>
+<div class="row"><span class="rl">WiFiパスワード</span><span class="rv hi">acseoul2024</span></div>
+</div>`
+  ]},
+  membership:{title:'メンバーシップ',tabs:['SODOWE PRESTIGE','フィットネス & サウナ','SODOWE PLUS'],panels:[
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">SODOWE PRESTIGE</div>
+<div class="mem-price">₩650,000（税別）</div>
+<div class="mem-item"><b>デラックスルーム1泊+朝食2名分</b>券 1枚</div>
+<div class="mem-item"><b>飲食₩50,000利用券</b> 3枚</div>
+<div class="mem-item"><b>ACフィットネス＆サウナ</b>利用券 5枚</div>
+<div class="mem-item"><b>KLOUDルーフトップバー</b>ワイン2杯orシグネチャーカクテル2杯券 1枚</div>
+</div>
+<div class="cta">メンバーシップ <b>02.2050.6000</b></div>`,
+
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">FITNESS AND SAUNA</div>
+<div class="mem-price">6ヶ月 ₩2,400,000 &nbsp;|&nbsp; 1年 ₩4,400,000（税別）</div>
+<div class="mem-item">ロッカーキー — 1ヶ月<b>₩30,000</b>/6ヶ月<b>₩180,000</b>/12ヶ月<b>₩330,000</b>（税別）</div>
+<div class="mem-item">月間駐車 — <b>₩75,000</b>（税込）1日1回最大3時間/超過10分₩1,000</div>
+<div class="mem-item">1日駐車 — <b>₩5,000</b>（税込）1日1回最大3時間/超過10分₩1,000</div>
+</div>
+<div class="sec"><div class="sec-ttl">施設営業時間</div>
+<div class="row"><span class="rl">ACフィットネス</span><span class="rv">07:00 – 23:00</span></div>
+<div class="row"><span class="rl">ACサウナ</span><span class="rv">06:00 – 23:00</span></div>
+<div class="row"><span class="rl">サウナ休館</span><span class="rv hi">毎月第1月曜日</span></div>
+</div>
+<div class="cta">メンバーシップ <b>02.2050.6000</b></div>`,
+
+`<div class="mem-card" style="margin-bottom:9px">
+<div class="mem-name">SODOWE PLUS</div>
+<div class="mem-price">無料加入</div>
+<div class="mem-item">ACキッチンランチ・ディナー <b>10%OFF</b>（最大10名）<br><span style="font-size:10px;color:#6a6865">*ルームサービス・宴会は不可/他のプロモーションとの併用不可/5/5・12/24・25・31は不可</span></div>
+<div class="mem-item">客室料金 <b>5%OFF</b>（予約部門への電話予約のみ）</div>
+</div>
+<div class="cta">メンバーシップ <b>02.2050.6000</b></div>`
+  ]},
+  events:{title:'イベント & ウェディング',tabs:['ウェディング','1歳誕生日','ファミリー & 法人'],panels:[
+`<div class="card"><div class="card-t">ビスポークウェディング (2F)</div><div class="card-b">個性的なカラー・デザイン演出とシグネチャーメニューで世界にひとつだけのウェディングを実現。</div></div>
+<div class="card"><div class="card-t">KLOUDルーフトップ スモールウェディング (21F)</div><div class="card-b">21F屋外テラスで江南の夜景を望む、親密なスモールウェディング＆夜会パーティー。</div></div>
+<div class="cta">ウェディング <b>02.2050.6073</b><br>sm4@acseoulgangnam.com</div>`,
+
+`<div class="sec"><div class="sec-ttl">1歳誕生日パーティー</div>
+<div class="card"><div class="card-b">豪華宴会場と専用パッケージで、お子様の大切な記念日を忘れられない思い出に。今すぐ予約して特別特典をゲット！</div></div>
+</div>
+<div class="cta">お問い合わせ <b>02.2050.6073</b> / sm4@acseoulgangnam.com</div>`,
+
+`<div class="card"><div class="card-t">家族のお祝い</div><div class="card-b">ご両親のお誕生日など大切な記念日を最初から最後まで完璧にプロデュース。<br><b>02.2050.6073</b> / sm4@acseoulgangnam.com</div></div>
+<div class="card"><div class="card-t">法人イベント・コンファレンス</div><div class="card-b">国際会議・セミナー・商談等、最新AV設備を備えたミーティングルーム(2F)。<br><b>02.2050.6068</b> / sm6@acseoulgangnam.com</div></div>`
+  ]},
+  tour:{title:'観光 & 交通',tabs:['観光スポット','交通案内'],panels:[
+`<div class="sec"><div class="sec-ttl">周辺観光スポット</div>
+<div class="card"><div class="tag">徒歩5分</div><div class="card-t">江南駅エリア</div><div class="card-b">デパート・ショッピングモール・飲食店が集まる江南の中心地。</div></div>
+<div class="card"><div class="tag">徒歩15分</div><div class="card-t">SMTOWN MUSEUM</div><div class="card-b">K-POPカルチャー体験スポット。11:00–20:00</div></div>
+<div class="card"><div class="tag">タクシー10分</div><div class="card-t">COEXモール & スターフィールド図書館</div><div class="card-b">大型地下ショッピングモールと美麗なスターフィールド図書館。</div></div>
+<div class="card"><div class="tag">タクシー10分</div><div class="card-t">奉恩寺</div><div class="card-b">都心に佇む千年の古刹。</div></div>
+<div class="card"><div class="tag">タクシー15分</div><div class="card-t">狎鷗亭ロデオ通り</div><div class="card-b">ソウルのトレンディなファッション＆グルメストリート。</div></div>
+</div>`,
+`<div class="sec"><div class="sec-ttl">交通案内</div>
+<div class="row"><span class="rl">住所</span><span class="rv">ソウル市テヘラン路25街10</span></div>
+<div class="row"><span class="rl">地下鉄</span><span class="rv">江南駅2号線（徒歩5分）</span></div>
+<div class="row"><span class="rl">空港リムジン</span><span class="rv hi">6001番バス（仁川空港）</span></div>
+<div class="row"><span class="rl">タクシーApp</span><span class="rv">Kakao T / UT</span></div>
+</div>
+<div class="cta">交通のご相談 <b>02.2050.6000</b></div>`
+  ]},
+  request:{title:'リクエスト & 苦情',tabs:['客室リクエスト','連絡先一覧'],panels:[
+`<div class="sec"><div class="sec-ttl">客室サービスのご要望</div>
+<div class="row"><span class="rl">タオル追加</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">アメニティ追加</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">枕・寝具の交換</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">客室清掃</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">受付時間</span><span class="rv">24時間</span></div>
+</div>
+<div class="card"><div class="card-t">即時対応</div><div class="card-b">温度・設備・騒音は <b>02.2050.6000</b> へ。すぐに対応いたします。</div></div>`,
+`<div class="sec"><div class="sec-ttl">主な連絡先</div>
+<div class="row"><span class="rl">フロントデスク</span><span class="rv hi">02.2050.6000</span></div>
+<div class="row"><span class="rl">予約メール</span><span class="rv">rsvn@acseoulgangnam.com</span></div>
+<div class="row"><span class="rl">ACキッチン</span><span class="rv hi">02.2050.6034</span></div>
+<div class="row"><span class="rl">KLOUDバー</span><span class="rv hi">02.2050.6035</span></div>
+<div class="row"><span class="rl">ウェディング/誕生日/家族</span><span class="rv hi">02.2050.6073</span></div>
+<div class="row"><span class="rl">法人宴会</span><span class="rv hi">02.2050.6068</span></div>
+<div class="row"><span class="rl">WiFi</span><span class="rv hi">AC_HOTEL_GUEST / acseoul2024</span></div>
+</div>`
+  ]}
+ }
+}
+};
+
+/* ══ ENGINE ══ */
+let L='ko';
+function setLang(l){L=l;document.querySelectorAll('.lang-btn').forEach((b,i)=>b.classList.toggle('on',['ko','en','zh','ja'][i]===l));renderHome();goHome();}
+function renderHome(){const d=D[L];document.getElementById('wT').textContent=d.wt;document.getElementById('wS').textContent=d.ws;document.getElementById('kBL').textContent=d.bl;document.getElementById('kGrid').innerHTML=d.menu.map(m=>`<div class="tile" onclick="openSec('${m.k}')"><div class="tile-ico">${m.i}</div><div class="tile-lbl">${m.l}</div><div class="tile-dsc">${m.d}</div><span class="tile-arr">→</span></div>`).join('');}
+function openSec(k){const s=D[L].s[k];document.getElementById('kDT').textContent=s.title;document.getElementById('kTabs').innerHTML=s.tabs.map((t,i)=>`<button class="tab${i===0?' on':''}" onclick="switchTab(${i},this)">${t}</button>`).join('');document.getElementById('kBody').innerHTML=s.panels.map((p,i)=>`<div class="panel${i===0?' on':''}">${p}</div>`).join('');document.getElementById('kHome').style.display='none';const d=document.getElementById('kDetail');d.classList.add('on');d.style.display='flex';document.getElementById('kBody').scrollTop=0;}
+function switchTab(i,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.panel')[i].classList.add('on');document.getElementById('kBody').scrollTop=0;}
+function goHome(){document.getElementById('kHome').style.display='flex';const d=document.getElementById('kDetail');d.classList.remove('on');d.style.display='none';}
+renderHome();
+</script>
+</body>
+</html>
